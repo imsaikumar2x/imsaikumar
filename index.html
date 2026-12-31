@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sai Kumar Gottapu — Senior Digital Analytics, CRO & Martech Analyst</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Mercedes 2021 F1 Theme: Grey-Black Base + Petronas Teal-Green Accent */
+      --bg: #0C0E12;
+      --bg-elevated: #14171D;
+      --bg-subtle: #1A1F27;
+      --border: #262C36;
+      --border-strong: #37404E;
+      --text: #F2F5F7;
+      --text-muted: #A6B0BF;
+      --accent: #00D2BE;         /* High contrast (~11.1:1) on #0C0E12 */
+      --accent-hover: #2EEAD8;
+      --accent-soft: rgba(0, 210, 190, 0.12);
+      --accent-ink: #071A18;     /* Dark ink on bright teal buttons */
+
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --max-w: 920px;
+      --radius: 12px;
+      --transition: 0.2s ease;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+    }
+
+    /* Navigation */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(12, 14, 18, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      white-space: nowrap;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(0, 210, 190, 0.55);
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 0.5rem 0.7rem;
+      border-radius: 8px;
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      background: var(--bg-subtle);
+    }
+
+    /* Containers */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    section {
+      padding: 4.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+      display: inline-block;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-lead {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 65ch;
+      margin-bottom: 2rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 5rem 0 4rem;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(0, 210, 190, 0.28);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.12;
+      margin-bottom: 1rem;
+      max-width: 18ch;
+    }
+
+    .hero-role {
+      font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-summary {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 65ch;
+      margin-bottom: 2rem;
+    }
+
+    .hero-meta {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 3rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.75rem 1.25rem;
+      min-height: 44px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background var(--transition), border-color var(--transition), color var(--transition);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      color: var(--accent-ink);
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-subtle);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+    }
+
+    .kpi-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--accent);
+      border-radius: 10px;
+      padding: 1.15rem 1rem;
+    }
+
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 0.3rem;
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    /* ============================================================
+       CASE STUDY SECTION (v1 2x2 Bento Layout in Dark Theme)
+       ============================================================ */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .filter-btn {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.55rem 1rem;
+      min-height: 44px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .cs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.15rem;
+    }
+
+    .cs-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+      transition: border-color var(--transition), transform var(--transition), background var(--transition);
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+    }
+
+    .cs-card:hover {
+      border-color: var(--accent);
+      background: var(--bg-subtle);
+      transform: translateY(-2px);
+    }
+
+    .cs-card.hidden {
+      display: none;
+    }
+
+    .cs-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(0, 210, 190, 0.25);
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      display: inline-block;
+      margin-bottom: 0.85rem;
+    }
+
+    .cs-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
+    }
+
+    .cs-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .cs-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .cs-metric {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .cs-cta {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    /* ============================================================
+       EXPERIENCE SECTION (Career Progression Timeline)
+       ============================================================ */
+    .timeline {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 11px;
+      top: 12px;
+      bottom: 12px;
+      width: 2px;
+      background: var(--border-strong);
+    }
+
+    .exp-item {
+      position: relative;
+      padding-left: 2.5rem;
+    }
+
+    .exp-node {
+      position: absolute;
+      left: 4px;
+      top: 22px;
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 3px solid var(--accent);
+      z-index: 2;
+    }
+
+    .exp-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+
+    .exp-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .exp-role {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .exp-company {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 0.2rem;
+    }
+
+    .exp-meta {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.7rem;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .exp-impact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .impact-pill {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--text);
+      background: var(--accent-soft);
+      border: 1px solid rgba(0, 210, 190, 0.28);
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .exp-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .exp-list li {
+      position: relative;
+      padding-left: 1.15rem;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .exp-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.62rem;
+      width: 6px;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    .exp-list strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .exp-toggle {
+      margin-top: 1rem;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 0.55rem 0.95rem;
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all var(--transition);
+    }
+
+    .exp-toggle:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .exp-extra {
+      display: none;
+      margin-top: 0.75rem;
+    }
+
+    .exp-extra.open {
+      display: flex;
+    }
+
+    /* Stack Matrix */
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .stack-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+    }
+
+    .stack-card h3 {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 0.55rem;
+    }
+
+    .stack-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* Education & Certs */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+      margin-bottom: 2rem;
+    }
+
+    .edu-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+    }
+
+    .edu-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .edu-school {
+      font-size: 0.9rem;
+      color: var(--accent);
+      margin-top: 0.15rem;
+    }
+
+    .edu-date {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .certs-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .certs-box strong {
+      color: var(--text);
+    }
+
+    /* Footer */
+    footer {
+      padding: 3.5rem 0 4rem;
+    }
+
+    .footer-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    .footer-card h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.35rem;
+    }
+
+    .footer-card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .footer-bottom {
+      margin-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Dark Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(6, 8, 10, 0.8);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--bg-elevated);
+      color: var(--text);
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border-strong);
+      padding: 1.75rem;
+      position: relative;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text);
+      font-size: 1.25rem;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .modal h3 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin: 0.5rem 0 1rem;
+      padding-right: 3rem;
+      color: var(--text);
+    }
+
+    .modal-block {
+      margin-bottom: 1.25rem;
+    }
+
+    .modal-block h4 {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+
+    .modal-block p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .code-wrap {
+      background: var(--bg);
+      color: #E7ECF2;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      overflow-x: auto;
+      position: relative;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      line-height: 1.6;
+      margin-top: 0.65rem;
+    }
+
+    .copy-sql-btn {
+      position: absolute;
+      top: 0.6rem;
+      right: 0.6rem;
+      background: var(--bg-subtle);
+      color: var(--accent);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 0.3rem 0.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+
+    .map-table-wrap {
+      overflow-x: auto;
+      margin-top: 0.65rem;
+    }
+
+    .map-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .map-table th, .map-table td {
+      text-align: left;
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .map-table th {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--bg-subtle);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 0.7rem 1.25rem;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      section { padding: 3.25rem 0; }
+      .hero { padding: 3.5rem 0 3rem; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .cs-grid { grid-template-columns: 1fr; }
+      .stack-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .timeline::before { left: 7px; }
+      .exp-node { left: 0; }
+      .exp-item { padding-left: 1.85rem; }
+      .exp-card { padding: 1.2rem; }
+      .modal { padding: 1.25rem; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-actions .btn { width: 100%; }
+      .footer-actions { width: 100%; }
+      .footer-actions .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        Sai Kumar Gottapu
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#case-studies">Case Studies</a>
+        <a href="#experience">Experience</a>
+        <a href="#stack">Stack</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-badge">Toronto, ON • Available for Senior Analytics &amp; CRO Roles</div>
+        <h1>Measurement foundations that turn digital behavior into revenue decisions.</h1>
+        <p class="hero-role">Senior Digital Analytics, CRO &amp; Martech Analyst</p>
+        <p class="hero-summary">
+          Digital analytics professional with 5+ years of experience at BMO and CIBC, building GA4 and BigQuery architectures, Adobe Analytics migrations, GTM data layer governance, and near real-time reporting pipelines across 22 web properties and 2.3M+ daily sessions.
+        </p>
+        <div class="hero-meta">
+          <span>GA4 &amp; BigQuery</span>
+          <span>•</span>
+          <span>Martech Architecture</span>
+          <span>•</span>
+          <span>Experimentation &amp; CRO</span>
+          <span>•</span>
+          <span>Attribution</span>
+          <span>•</span>
+          <span>Paid Media Analytics</span>
+        </div>
+        <div class="hero-actions">
+          <a href="#case-studies" class="btn btn-primary">Explore Case Studies</a>
+          <a href="./Sai_Kumar_Gottapu_Resume.pdf" download class="btn btn-secondary">Download Resume (PDF)</a>
+          <a href="https://www.linkedin.com/in/imsaikumar/" target="_blank" rel="noopener" class="btn btn-secondary">LinkedIn Profile</a>
+          <button type="button" class="btn btn-secondary" onclick="copyEmail()">Copy Email</button>
+        </div>
+
+        <div class="kpi-grid" aria-label="Key career metrics">
+          <div class="kpi-card">
+            <div class="kpi-val">22</div>
+            <div class="kpi-label">Web properties unified</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val">21.3%</div>
+            <div class="kpi-label">Lift in qualified leads</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val">$400K+</div>
+            <div class="kpi-label">Monthly paid media</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val">$1.2M</div>
+            <div class="kpi-label">Budget reallocated</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Case Studies (v1 2x2 Bento Layout in Dark Theme) -->
+    <section id="case-studies">
+      <div class="container">
+        <span class="section-eyebrow">Selected Work</span>
+        <h2 class="section-title">Case Studies</h2>
+        <p class="section-lead">
+          Deep dives into measurement architecture, platform migration, conversion rate optimization, and executive BI pipelines built at enterprise scale.
+        </p>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter case studies">
+          <button type="button" class="filter-btn active" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter="architecture">Architecture</button>
+          <button type="button" class="filter-btn" data-filter="migration">Migration</button>
+          <button type="button" class="filter-btn" data-filter="cro">CRO</button>
+          <button type="button" class="filter-btn" data-filter="bi">BI &amp; Media</button>
+        </div>
+
+        <div class="cs-grid">
+          <button type="button" class="cs-card" data-category="architecture" onclick="openModal('pipeline')">
+            <div>
+              <span class="cs-tag">Architecture • BMO</span>
+              <h3>Near Real-Time GA4 + BigQuery Pipeline</h3>
+              <p>Replaced a fragmented Universal Analytics setup across 22 B2B/B2C web properties with streaming GA4 exports, session-stitching SQL, and 4-hour Looker Studio refreshes.</p>
+            </div>
+            <div class="cs-card-footer">
+              <span class="cs-metric">48h → &lt;4h latency • $87K saved</span>
+              <span class="cs-cta">Read details →</span>
+            </div>
+          </button>
+
+          <button type="button" class="cs-card" data-category="migration" onclick="openModal('migration')">
+            <div>
+              <span class="cs-tag">Migration • BMO</span>
+              <h3>Adobe Analytics to GA4 Migration</h3>
+              <p>Rebuilt the legacy Adobe Analytics report suite in GA4—mapping custom eVars, pathing reports, and channel groupings with minimal attribution variance.</p>
+            </div>
+            <div class="cs-card-footer">
+              <span class="cs-metric">Within 2.1% of prior baseline</span>
+              <span class="cs-cta">Read details →</span>
+            </div>
+          </button>
+
+          <button type="button" class="cs-card" data-category="cro" onclick="openModal('cro')">
+            <div>
+              <span class="cs-tag">CRO • BMO &amp; CIBC</span>
+              <h3>Friction Analysis &amp; Experimentation</h3>
+              <p>Combined Quantum Metric session intelligence, Hotjar scroll maps, and 14+ A/B and multivariate tests across checkout and onboarding flows.</p>
+            </div>
+            <div class="cs-card-footer">
+              <span class="cs-metric">+11.8% form completion • 6.4% recovery</span>
+              <span class="cs-cta">Read details →</span>
+            </div>
+          </button>
+
+          <button type="button" class="cs-card" data-category="bi" onclick="openModal('bi')">
+            <div>
+              <span class="cs-tag">BI &amp; Media • BMO</span>
+              <h3>Cross-Channel Executive Scorecard</h3>
+              <p>Unified GA4, Salesforce Marketing Cloud, Google Ads, and Meta Ads into a single automated Looker Studio view tracking CPA, ROAS, CAC, and purchase latency.</p>
+            </div>
+            <div class="cs-card-footer">
+              <span class="cs-metric">11 hrs/wk saved • $400K+/mo spend</span>
+              <span class="cs-cta">Read details →</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+      <div class="container">
+        <span class="section-eyebrow">Career Progression</span>
+        <h2 class="section-title">Experience</h2>
+        <p class="section-lead">
+          Progression from hands-on tracking, tag governance, and campaign auditing at CIBC to enterprise GA4/BigQuery architecture, CRO, and paid media ownership at BMO.
+        </p>
+
+        <div class="timeline">
+          <!-- BMO -->
+          <article class="exp-item">
+            <span class="exp-node" aria-hidden="true"></span>
+            <div class="exp-card">
+              <div class="exp-header">
+                <div>
+                  <h3 class="exp-role">Senior Digital Analytics Analyst</h3>
+                  <div class="exp-company">Bank of Montreal (BMO) • Toronto, ON</div>
+                </div>
+                <span class="exp-meta">July 2026 – Present</span>
+              </div>
+
+              <div class="exp-impact-row">
+                <span class="impact-pill">22 Web Properties</span>
+                <span class="impact-pill">2.3M+ Daily Sessions</span>
+                <span class="impact-pill">48h → &lt;4h Latency</span>
+                <span class="impact-pill">$87K Spend Recovered</span>
+              </div>
+
+              <ul class="exp-list">
+                <li><strong>GA4 &amp; BigQuery Architecture:</strong> Replaced a fragmented Universal Analytics setup across 22 B2B and B2C web properties with an end-to-end GA4 and BigQuery architecture powered by 300+ unified interaction types.</li>
+                <li><strong>Near Real-Time Pipeline:</strong> Engineered a GA4 streaming export into BigQuery with custom session-stitching SQL, date-partitioned tables, and 4-hour Looker Studio refreshes. Cut reporting latency from 48 hours to under 4, enabling three mid-flight Q3 pivots (~$87K at-risk media spend recovered).</li>
+                <li><strong>Adobe Analytics to GA4 Migration:</strong> Rebuilt the legacy Adobe Analytics report suite in GA4—mapping custom eVars, pathing reports, and channel groupings; attribution outputs matched the prior baseline within 2.1%.</li>
+                <li><strong>Experiment Design &amp; Friction Analysis:</strong> Co-designed 14 A/B and multivariate tests (single-field form variant lifted completion 11.8%). Used Quantum Metric to fix undersized iOS tap targets (6.4% abandoned mobile session recovery) and cut average bounce rate 18.2% within 45 days.</li>
+              </ul>
+
+              <ul class="exp-list exp-extra" id="bmo-extra">
+                <li><strong>Campaign Data Readiness:</strong> Translated marketing and CRM requirements into validated, deployment-ready datasets, reducing setup errors 44% and shortening time to launch by 3.2 business days.</li>
+                <li><strong>Campaign Reporting:</strong> Built a Looker Studio scorecard combining GA4, Salesforce Marketing Cloud, Google Ads, and Meta Ads. Automated seven recurring reports, removing 11 hours of manual extraction per week across three analyst roles.</li>
+                <li><strong>Paid Media Ownership:</strong> Manages full-funnel paid search and social campaigns on Google, Meta, and LinkedIn with a $400K+ monthly budget via daily bid optimization, keyword expansion, and audience exclusions.</li>
+                <li><strong>Executive Enablement:</strong> Presents monthly C-suite narratives built on three revenue-linked KPIs (shortening Q&amp;A by 17 minutes on average). Trained 12 colleagues on GA4 self-serve reporting, lifting self-served pulls 61% in three months.</li>
+              </ul>
+
+              <button type="button" class="exp-toggle" onclick="toggleExp('bmo-extra', this)" aria-expanded="false">
+                Show 4 more BMO achievements +
+              </button>
+            </div>
+          </article>
+
+          <!-- CIBC -->
+          <article class="exp-item">
+            <span class="exp-node" aria-hidden="true"></span>
+            <div class="exp-card">
+              <div class="exp-header">
+                <div>
+                  <h3 class="exp-role">Digital Marketing Analyst</h3>
+                  <div class="exp-company">CIBC • Toronto, ON</div>
+                </div>
+                <span class="exp-meta">June 2025 – June 2026</span>
+              </div>
+
+              <div class="exp-impact-row">
+                <span class="impact-pill">81.3% → 97.6% Accuracy</span>
+                <span class="impact-pill">+24.7% CTR Lift</span>
+                <span class="impact-pill">+18.2% Budget Efficiency</span>
+                <span class="impact-pill">72h → &lt;3h Latency</span>
+              </div>
+
+              <ul class="exp-list">
+                <li><strong>Web &amp; App Instrumentation:</strong> Deployed GA4 and Firebase tracking across Uber web and native app surfaces, instrumenting 300+ events and layered GTM data layer schemas so new tracking shipped without engineering releases.</li>
+                <li><strong>Tag Audits &amp; Data Quality:</strong> Ran quarterly audits fixing broken triggers, duplicate transaction fires, and misattributed channel sessions—raising data accuracy from 81.3% to 97.6% within two audit cycles.</li>
+                <li><strong>Executive Dashboards:</strong> Built Tableau dashboards on BigQuery datasets delivering daily city-level growth KPIs; 94% of senior leadership used them as their primary view within 60 days.</li>
+                <li><strong>Onboarding Experiments:</strong> Partnered on a 16-week A/B testing roadmap for homepage and onboarding CTAs (+24.7% CTR, +17.3% downstream booking conversion). Hotjar analysis cut bounce rate 13.6% in 30 days.</li>
+              </ul>
+
+              <ul class="exp-list exp-extra" id="cibc-extra">
+                <li><strong>Funnel Tracking Gaps:</strong> Instrumented promo code applications, referral sign-ups, and first-ride completions—closing a gap where 1 in 5 conversions went untracked and lifting attribution accuracy 39.8%.</li>
+                <li><strong>Automated Alerting:</strong> Configured Google Analytics Intelligence alerts on 11 critical funnel thresholds, catching two major tag outages within minutes and preventing ~19 hours of lost conversion data.</li>
+                <li><strong>Paid Campaign Audit:</strong> Restructured Google, Facebook, and LinkedIn campaigns to fix nine inefficiencies (overlap, duplicate bidding, geo waste), yielding an 18.2% budget efficiency gain. Replaced 14 manual spreadsheets with Looker Studio ROAS dashboards (latency 72h → &lt;3h).</li>
+              </ul>
+
+              <button type="button" class="exp-toggle" onclick="toggleExp('cibc-extra', this)" aria-expanded="false">
+                Show 3 more CIBC achievements +
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stack Matrix -->
+    <section id="stack">
+      <div class="container">
+        <span class="section-eyebrow">Capabilities</span>
+        <h2 class="section-title">Technical Stack</h2>
+        <div class="stack-grid">
+          <div class="stack-card">
+            <h3>Analytics &amp; Tagging</h3>
+            <p>Google Analytics 4 (GA4), Adobe Analytics, Adobe Launch, Firebase, Google Tag Manager (GTM), tag auditing</p>
+          </div>
+          <div class="stack-card">
+            <h3>Data &amp; Programming</h3>
+            <p>SQL (advanced), BigQuery, ETL pipeline design, Python (Pandas, Matplotlib), SAS, Regex</p>
+          </div>
+          <div class="stack-card">
+            <h3>Experimentation &amp; CRO</h3>
+            <p>A/B &amp; multivariate testing, Adobe Target, Quantum Metric, Hotjar, SessionCam, ICE scoring</p>
+          </div>
+          <div class="stack-card">
+            <h3>BI, Martech &amp; Measurement</h3>
+            <p>Tableau, Power BI, Looker Studio, Excel, Salesforce Marketing Cloud (SFMC), HubSpot, Google Ads, Meta Ads, LinkedIn Ads, MTA, MMM, cohort analysis</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Certifications -->
+    <section id="education">
+      <div class="container">
+        <span class="section-eyebrow">Credentials</span>
+        <h2 class="section-title">Education &amp; Certifications</h2>
+        <div class="edu-grid">
+          <div class="edu-card">
+            <div>
+              <div class="edu-title">Postgraduate Certificate, Design Management</div>
+              <div class="edu-school">George Brown College • Toronto, ON</div>
+            </div>
+            <div class="edu-date">Sept 2024 – April 2025</div>
+          </div>
+          <div class="edu-card">
+            <div>
+              <div class="edu-title">Postgraduate Certificate, Interactive Media Management</div>
+              <div class="edu-school">Sheridan College • Oakville, ON</div>
+            </div>
+            <div class="edu-date">Sept 2023 – April 2024</div>
+          </div>
+        </div>
+
+        <div class="certs-box">
+          <p><strong>Completed:</strong> Google Analytics Advanced Certification, Google (2023) &nbsp;|&nbsp; Microsoft Certified: Data Analyst Associate, Power BI (2022) &nbsp;|&nbsp; Tableau Desktop Specialist (2022) &nbsp;|&nbsp; Advanced SQL for Data Science (2022)</p>
+          <p style="margin-top: 0.65rem;"><strong>In progress:</strong> Google Cloud Professional Data Engineer &nbsp;|&nbsp; Optimizely Experimentation &nbsp;|&nbsp; Adobe Analytics Expert</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-card">
+        <div>
+          <h2>Let's talk measurement.</h2>
+          <p>Open to Senior Digital Analytics, CRO, Martech, and Marketing Analytics roles in Toronto &amp; remote Canada.</p>
+        </div>
+        <div class="footer-actions">
+          <button type="button" class="btn btn-primary" onclick="copyEmail()">Copy imsaikumar2x@gmail.com</button>
+          <a href="./Sai_Kumar_Gottapu_Resume.pdf" download class="btn btn-secondary">Download Resume (PDF)</a>
+          <a href="https://www.linkedin.com/in/imsaikumar/" target="_blank" rel="noopener" class="btn btn-secondary">LinkedIn</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Sai Kumar Gottapu • Toronto, ON</span>
+        <span>+1 437 662 6107</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Dark Case Study Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="closeModalOnBackdrop(event)">
+    <div class="modal">
+      <button type="button" class="modal-close" aria-label="Close modal" onclick="closeModal()">×</button>
+      <span class="cs-tag" id="modalTag"></span>
+      <h3 id="modalTitle"></h3>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Email copied to clipboard</div>
+
+  <script>
+    const EMAIL = 'imsaikumar2x@gmail.com';
+
+    const CASE_STUDIES = {
+      pipeline: {
+        tag: 'Architecture • BMO',
+        title: 'Near Real-Time GA4 + BigQuery Pipeline',
+        body: `
+          <div class="modal-block">
+            <h4>Problem</h4>
+            <p>Fragmented Universal Analytics tracking across 22 B2B and B2C web properties created 48-hour reporting latency, leaving campaign owners blind during active media flights.</p>
+          </div>
+          <div class="modal-block">
+            <h4>Architecture / Method</h4>
+            <p>Replaced the legacy setup with a unified 300+ event taxonomy, GA4 streaming export into date-partitioned BigQuery tables, custom session-stitching SQL, and scheduled queries refreshing Looker Studio every 4 hours.</p>
+            <div class="code-wrap">
+              <button type="button" class="copy-sql-btn" onclick="copySql()">Copy SQL</button>
+              <pre id="sqlSnippet">SELECT
+  DATE(TIMESTAMP_MICROS(event_timestamp)) AS event_date,
+  CONCAT(
+    user_pseudo_id, '-',
+    (SELECT value.int_value FROM UNNEST(event_params) WHERE key = 'ga_session_id')
+  ) AS session_id,
+  COUNTIF(event_name = 'page_view') AS page_views,
+  COUNTIF(event_name = 'generate_lead') AS qualified_leads
+FROM \`project.analytics_ga4.events_intraday_*\`
+WHERE _TABLE_SUFFIX = FORMAT_DATE('%Y%m%d', CURRENT_DATE())
+GROUP BY 1, 2;</pre>
+            </div>
+          </div>
+          <div class="modal-block">
+            <h4>Impact</h4>
+            <p>Reporting latency dropped from 48 hours to under 4 across 2.3M+ daily sessions, enabling three mid-flight Q3 campaign pivots—one recovering an estimated $87K in at-risk media spend.</p>
+          </div>
+        `
+      },
+      migration: {
+        tag: 'Migration • BMO',
+        title: 'Adobe Analytics to GA4 Migration',
+        body: `
+          <div class="modal-block">
+            <h4>Problem</h4>
+            <p>Leadership needed historical continuity when migrating legacy Adobe Analytics reporting and attribution baselines into GA4 without disrupting campaign reporting.</p>
+          </div>
+          <div class="modal-block">
+            <h4>Architecture / Method</h4>
+            <p>Rebuilt the legacy report suite in GA4, translating custom eVars, pathing reports, and channel groupings into standardized GA4 custom dimensions and event parameters.</p>
+            <div class="map-table-wrap">
+              <table class="map-table">
+                <thead>
+                  <tr><th>Adobe Analytics</th><th>GA4 Equivalent</th><th>Validation Check</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Custom eVar (Campaign ID)</td><td>Event/User Custom Dimension</td><td>Session-level parity audit</td></tr>
+                  <tr><td>Pathing Reports</td><td>Path Exploration / BigQuery SQL</td><td>Top-10 flow sequence check</td></tr>
+                  <tr><td>Marketing Channel Groups</td><td>Default &amp; Custom Channel Groups</td><td>Within 2.1% of prior baseline</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="modal-block">
+            <h4>Impact</h4>
+            <p>Completed migration cleanly with attribution outputs matching the legacy Adobe Analytics baseline within 2.1%.</p>
+          </div>
+        `
+      },
+      cro: {
+        tag: 'CRO • BMO & CIBC',
+        title: 'Friction Analysis & Experimentation',
+        body: `
+          <div class="modal-block">
+            <h4>Problem</h4>
+            <p>High mobile checkout abandonment and flat form completion rates limited ROI on paid acquisition traffic.</p>
+          </div>
+          <div class="modal-block">
+            <h4>Architecture / Method</h4>
+            <p>Paired Quantum Metric session intelligence and Hotjar scroll/click maps with a structured roadmap of 14 A/B and multivariate tests covering CTA copy, form field reduction, and hero layout.</p>
+          </div>
+          <div class="modal-block">
+            <h4>Impact</h4>
+            <p>A single-field form variant beat control by 11.8% on completion rate. Fixing undersized iOS tap targets recovered 6.4% of abandoned mobile sessions, and heuristic reviews cut average bounce rate 18.2% within 45 days.</p>
+          </div>
+        `
+      },
+      bi: {
+        tag: 'BI & Media • BMO',
+        title: 'Cross-Channel Executive Scorecard',
+        body: `
+          <div class="modal-block">
+            <h4>Problem</h4>
+            <p>Channel owners lacked a single source of truth linking ad spend with downstream CRM conversions and revenue KPIs.</p>
+          </div>
+          <div class="modal-block">
+            <h4>Architecture / Method</h4>
+            <p>Built a Looker Studio scorecard combining GA4, Salesforce Marketing Cloud, Google Ads, and Meta Ads on a 24-hour refresh with live UTM, geographic, and device drilldowns.</p>
+          </div>
+          <div class="modal-block">
+            <h4>Impact</h4>
+            <p>Automated seven recurring campaign reports, saving 11 hours of manual extraction per week across three analyst roles while supporting $400K+ in monthly paid media optimization.</p>
+          </div>
+        `
+      }
+    };
+
+    // Filter tabs
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.cs-card').forEach((card) => {
+          const match = filter === 'all' || card.dataset.category === filter;
+          card.classList.toggle('hidden', !match);
+        });
+      });
+    });
+
+    // Experience expand/collapse
+    function toggleExp(id, btn) {
+      const el = document.getElementById(id);
+      const isOpen = el.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(isOpen));
+      btn.textContent = isOpen
+        ? 'Show fewer achievements −'
+        : (id === 'bmo-extra' ? 'Show 4 more BMO achievements +' : 'Show 3 more CIBC achievements +');
+    }
+
+    // Modal controls
+    function openModal(key) {
+      const data = CASE_STUDIES[key];
+      if (!data) return;
+      document.getElementById('modalTag').textContent = data.tag;
+      document.getElementById('modalTitle').textContent = data.title;
+      document.getElementById('modalBody').innerHTML = data.body;
+      document.getElementById('modalBackdrop').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === 'modalBackdrop') closeModal();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // Copy helpers
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    function copyEmail() {
+      navigator.clipboard.writeText(EMAIL).then(() => showToast('Email copied: ' + EMAIL));
+    }
+
+    function copySql() {
+      const sql = document.getElementById('sqlSnippet')?.textContent || '';
+      navigator.clipboard.writeText(sql).then(() => showToast('SQL snippet copied'));
+    }
+  </script>
+</body>
+</html>
